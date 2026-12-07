@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="StuDH.io — Pequenos mundos. Grandes descobertas. Jogos e histórias feitos com carinho."
+    />
+    <title>StuDH.io</title>
+    <link rel="icon" type="image/svg+xml" href="assets/studh-symbol.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a href="#/" class="logo" aria-label="StuDH.io">
+        <img class="logomark" src="assets/studh-symbol.svg" alt="" width="46" height="46" />
+        <!-- prettier-ignore -->
+        <span>Stu<span class="blue">DH</span>.io</span>
+      </a>
+      <nav aria-label="Menu principal">
+        <a href="#/" data-nav="home" id="navHome">Início</a>
+        <a href="#/jogos" data-nav="games" id="navGames">Jogos e Apps</a>
+      </nav>
+      <div class="langwrap">
+        <label class="sr" for="language">Idioma</label>
+        <select id="language">
+          <option value="pt">🌐 PT-BR</option>
+          <option value="en">🌐 EN</option>
+          <option value="es">🌐 ES</option>
+        </select>
+      </div>
+    </header>
+    <main id="app"></main>
+    <footer class="footer">
+      <a href="#/" class="logo small">
+        <img class="logomark" src="assets/studh-symbol.svg" alt="" width="46" height="46" />
+        <!-- prettier-ignore -->
+        <span>Stu<span class="blue">DH</span>.io</span>
+      </a>
+      <p id="footText">Pequenos mundos. Grandes descobertas.</p>
+      <small>
+        ©
+        <span id="year"></span>
+        StuDH.io
+      </small>
+    </footer>
+    <script src="privacy-content.js"></script>
+    <script src="game-details.js"></script>
+    <script src="essence.js"></script>
+    <script src="catalog.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
