@@ -1074,6 +1074,25 @@ select {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.info-privacy .terms-link {
+  display: block;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.terms-pending {
+  margin-top: 25px;
+}
+.terms-pending h2 {
+  margin: 0;
+  font-size: 24px;
+}
+.policy-document .terms-copyright {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
 @media (min-width: 1150px) {
   .game-info {
     position: sticky;

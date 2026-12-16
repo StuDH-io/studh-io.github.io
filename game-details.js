@@ -716,8 +716,12 @@ function renderInfoCard(g) {
       <div class="info-privacy">
         <h3>${dl('privacyHeading')}</h3>
         <p>${d.data ? tr(d.data) : dl('privacyNote')}</p>
-        <a class="text-link" href="#/jogos/${g.id}/privacidade">
+        <a class="text-link" href="${routeUrl(`/jogos/${g.id}/privacidade`)}">
           ${hasPolicy ? dl('privacyAvailable') : dl('privacyUnavailable')}
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="text-link terms-link" href="${routeUrl(`/jogos/${g.id}/termos`)}">
+          ${termsLabels[lang].title}
           <span aria-hidden="true">↗</span>
         </a>
       </div>
@@ -730,7 +734,7 @@ function renderGameDetail(g) {
   const d = gameDetails[g.id];
   return /* HTML */ `
     <article class="page game-page" data-game="${g.id}">
-      <a class="back" href="#/jogos">${t('back')}</a>
+      <a class="back" href="${routeUrl(`/jogos`)}">${t('back')}</a>
       <header class="game-masthead">
         <div class="game-intro">
           <p class="eyebrow">STUDH.IO · ${tr(d.genre)}</p>
@@ -880,7 +884,7 @@ function renderGameDetail(g) {
             .filter((other) => other.id !== g.id)
             .map(
               (other) => /* HTML */ `
-                <a class="related-card" href="#/jogos/${other.id}">
+                <a class="related-card" href="${routeUrl(`/jogos/${other.id}`)}">
                   <img src="assets/${other.cover}-cover.webp" loading="lazy" alt="" />
                   <div>
                     <h3>${other.name}</h3>
@@ -918,9 +922,12 @@ function renderGamePrivacy(g) {
   const policy = privacyDocuments[g.id];
   return /* HTML */ `
     <article class="page policy-page">
-      <a class="back" href="#/jogos/${g.id}">← ${dl('backGame')} · ${g.name}</a>
+      <a class="back" href="${routeUrl(`/jogos/${g.id}`)}">← ${dl('backGame')} · ${g.name}</a>
       <p class="eyebrow">STUDH.IO · ${g.name}</p>
       <h1>${t('privacy')}</h1>
+      <a class="text-link" href="${routeUrl(`/jogos/${g.id}/termos`)}">
+        ${termsLabels[lang].title} ↗
+      </a>
       ${policy ? `<p class="policy-language-note">${dl('privacyOriginal')}</p><div class="policy-document" lang="pt-BR"><p class="updated">Última atualização: ${policy.updated}.</p>${policy.html}</div>` : `<div class="pending"><h2>${dl('policyPendingTitle')}</h2><p>${dl('policyPendingText')}</p></div>`}
     </article>
   `;

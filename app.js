@@ -218,7 +218,7 @@ const tr = (o) => o[lang];
 const asset = (i) => `assets/shot-${String(i).padStart(2, '0')}.webp`;
 function card(g) {
   return /* HTML */ `
-    <a class="game-card" href="#/jogos/${g.id}" aria-label="${g.name}">
+    <a class="game-card" href="${routeUrl(`/jogos/${g.id}`)}" aria-label="${g.name}">
       <img class="cover" src="assets/${g.cover}-cover.webp" alt="Ilustração de ${g.name}" />
       <div class="content">
         <h3>${g.name}</h3>
@@ -278,16 +278,14 @@ function home() {
           ${t('creations')}
         </h2>
         <div class="grid">${games.map(card).join('')}</div>
-        <a class="cta" href="#/jogos">${t('all')}</a>
+        <a class="cta" href="${routeUrl(`/jogos`)}">${t('all')}</a>
       </div>
     </section>
     ${renderEssence()}
   `;
 }
 function render() {
-  const parts = decodeURI(location.hash.slice(2) || '')
-    .split('/')
-    .filter(Boolean);
+  const parts = routeParts();
   let html;
   if (parts.length === 0) html = home();
   else if (parts[0] === 'jogos' && parts.length === 1) html = renderCatalog();
@@ -296,7 +294,9 @@ function render() {
     html = g
       ? parts[2] === 'privacidade'
         ? renderGamePrivacy(g)
-        : renderGameDetail(g)
+        : parts[2] === 'termos'
+          ? renderGameTerms(g)
+          : renderGameDetail(g)
       : `<section class="page"><h1>${t('notFound')}</h1></section>`;
   } else html = `<section class="page"><h1>${t('notFound')}</h1></section>`;
   closeGameGallery();
@@ -311,10 +311,16 @@ function render() {
   document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
   document.getElementById('language').value = lang;
   const currentGame = games.find((g) => g.id === parts[1]);
+  const legalTitle =
+    parts[2] === 'privacidade'
+      ? t('privacy')
+      : parts[2] === 'termos'
+        ? termsLabels[lang].title
+        : '';
   document.title =
     parts.length === 0
       ? 'StuDH.io'
-      : `${currentGame ? currentGame.name + (parts[2] === 'privacidade' ? ' · ' + t('privacy') : '') : parts.length ? t('games') : t('headline1')} - StuDH.io`;
+      : `${currentGame ? currentGame.name + (legalTitle ? ' · ' + legalTitle : '') : parts.length ? t('games') : t('headline1')} - StuDH.io`;
   document.querySelectorAll('[data-nav]').forEach((a) => {
     if (a.classList.contains('active')) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
@@ -327,5 +333,10 @@ document.getElementById('language').addEventListener('change', (e) => {
   render();
 });
 document.getElementById('year').textContent = new Date().getFullYear();
-window.addEventListener('hashchange', render);
-render();
+if (localFileNavigation) {
+  document.querySelectorAll('a[href="./"]').forEach((link) => {
+    link.href = routeUrl('/');
+  });
+  document.getElementById('navGames').href = routeUrl('/jogos');
+}
+initializeRouting(render);

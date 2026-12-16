@@ -170,7 +170,7 @@ function catalogGameCard(game) {
       />
       <div class="catalog-card-content">
         <span class="catalog-genre">${tr(detail.genre)}</span>
-        <h2><a href="#/jogos/${game.id}">${game.name}</a></h2>
+        <h2><a href="${routeUrl(`/jogos/${game.id}`)}">${game.name}</a></h2>
         <p class="catalog-hook">${copy.hooks[game.id]}</p>
         <p class="catalog-description">${tr(game.short)}</p>
         <div class="catalog-tags">
@@ -195,7 +195,7 @@ function catalogGameCard(game) {
         </dl>
         <a
           class="catalog-open"
-          href="#/jogos/${game.id}"
+          href="${routeUrl(`/jogos/${game.id}`)}"
           aria-label="${escapeHTML(copy.details + ': ' + game.name)}"
         >
           ${copy.details}
