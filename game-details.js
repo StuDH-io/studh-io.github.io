@@ -20,8 +20,6 @@ const detailLabels = {
     privacyAvailable: 'Ler política completa',
     privacyUnavailable: 'Política ainda não publicada',
     privacyNote: 'As informações de privacidade serão disponibilizadas nesta página.',
-    privacyOriginal:
-      'Documento disponível em português. O conteúdo e a data da política fornecida foram preservados.',
     updated: 'Última atualização',
     support: 'Falar com o estúdio',
     related: 'Continue descobrindo',
@@ -67,8 +65,6 @@ const detailLabels = {
     privacyAvailable: 'Read the full policy',
     privacyUnavailable: 'Policy not yet published',
     privacyNote: 'Privacy information will be available on this page.',
-    privacyOriginal:
-      'This document is available in Portuguese. The supplied policy content and date have been preserved.',
     updated: 'Last updated',
     support: 'Contact the studio',
     related: 'Keep discovering',
@@ -115,8 +111,6 @@ const detailLabels = {
     privacyAvailable: 'Leer la política completa',
     privacyUnavailable: 'Política aún no publicada',
     privacyNote: 'La información de privacidad estará disponible en esta página.',
-    privacyOriginal:
-      'Documento disponible en portugués. Se han conservado el contenido y la fecha de la política proporcionada.',
     updated: 'Última actualización',
     support: 'Contactar al estudio',
     related: 'Sigue descubriendo',
@@ -928,7 +922,7 @@ function renderGamePrivacy(g) {
       <a class="text-link" href="${routeUrl(`/jogos/${g.id}/termos`)}">
         ${termsLabels[lang].title} ↗
       </a>
-      ${policy ? `<p class="policy-language-note">${dl('privacyOriginal')}</p><div class="policy-document" lang="pt-BR"><p class="updated">Última atualização: ${policy.updated}.</p>${policy.html}</div>` : `<div class="pending"><h2>${dl('policyPendingTitle')}</h2><p>${dl('policyPendingText')}</p></div>`}
+      ${policy ? `<div class="policy-document" lang="pt-BR"><p class="updated">Última atualização: ${policy.updated}.</p>${policy.html}</div>` : `<div class="pending"><h2>${dl('policyPendingTitle')}</h2><p>${dl('policyPendingText')}</p></div>`}
     </article>
   `;
 }
